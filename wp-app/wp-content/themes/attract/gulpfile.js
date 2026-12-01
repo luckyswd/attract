@@ -1,20 +1,20 @@
 const gulp = require('gulp');
 const sass = require('gulp-sass')(require('sass'));
 const concat = require('gulp-concat');
-const minifyCSS = require('gulp-minify-css');
+const cleanCSS = require('gulp-clean-css');
 const autoprefixer = require('gulp-autoprefixer');
 const minify = require("gulp-minify");
 const del = require("del");
 const include = require('gulp-include')
 
 /* build production */
-gulp.task('build', function (cb) {
-  clearDist();
-  style()
-  fonts()
-  scripts()
-  cb();
-})
+gulp.task('build', gulp.series(
+  function clean(cb) {
+    clearDist();
+    cb();
+  },
+  gulp.parallel(style, fonts, scripts)
+));
 
 function style() {
   const number = getRandomInRange(1000, 1000000);
@@ -24,7 +24,7 @@ function style() {
     ]
   )
     .pipe(sass().on('error', sass.logError))
-    .pipe(minifyCSS())
+    .pipe(cleanCSS())
     .pipe(autoprefixer('last 2 version', 'safari 5', 'ie 8', 'ie 9'))
     .pipe(concat(`style.min.css`))
     .pipe(gulp.dest('dist/css'));
