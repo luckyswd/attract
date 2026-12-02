@@ -30,7 +30,7 @@ if(empty($cases)) {
                 <?php if(!empty($headline)): ?>  
                     <h2 class="h3"><?= $headline ?? '' ?></h2>
                 <?php endif; ?>
-                <a class="btn blue" href="<?= $button['url'] ?>">
+                <a class="btn blue" href="<?= $button['url'] ?? '' ?>">
                     <span class="hover-animation">
                         <span><?= $button['title'] ?? '' ?></span>
                     </span>
